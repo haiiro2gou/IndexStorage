@@ -34,7 +34,7 @@
     # 実行時刻を記録
         execute if score #LatestGC IndexStorage >= #GCInterval IndexStorage store result storage indexstorage:core LatestGC int 1 run scoreboard players get #CurrentTime IndexStorage
 # プレイヤーストレージの更新
-    execute as @a[scores={IndexStorage.RejoinEvent=1..}] at @s run function indexstorage:rejoin/
+    execute as @a[scores={IndexStorage.RejoinEvent=1..},tag=HasStorage] at @s run function indexstorage:rejoin/
 # リセット
     data remove storage indexstorage:core temp
     scoreboard players reset #CurrentTime IndexStorage
