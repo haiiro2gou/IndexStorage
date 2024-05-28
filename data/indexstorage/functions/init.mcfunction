@@ -13,7 +13,11 @@
     #declare score_holder #GCInterval
     scoreboard objectives add IndexStorageID dummy {"text":"IndexStorage: Storage ID"}
     scoreboard objectives add IndexStorage dummy {"text":"IndexStorage: Score for Calcuration"}
-    data modify storage indexstorage: data set value []
+    scoreboard objectives add IndexStorage.RejoinEvent dummy {"text":"IndexStorage: Rejoin Event"}
+    data modify storage indexstorage: _ set value {}
+    data modify storage indexstorage: data set value [{}]
     data modify storage indexstorage:core UnusedID set value [I;]
-    scoreboard players set #StorageIDIndex IndexStorage -1
-    scoreboard players set #GCInterval IndexStorage 600
+    scoreboard players set #-1 IndexStorage -1
+    scoreboard players set #16 IndexStorage 16
+    scoreboard players set #StorageIDIndex IndexStorage 0
+    scoreboard players set #GCInterval IndexStorage 1200

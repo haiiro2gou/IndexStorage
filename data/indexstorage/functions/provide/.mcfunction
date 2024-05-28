@@ -1,27 +1,24 @@
 #> indexstorage:provide/
 # @api
 
+# 初期化
+    function indexstorage:array/session/open
 # 未使用idチェック
     execute unless data storage indexstorage:core UnusedID[-1] store result score @s IndexStorageID run scoreboard players add #StorageIDIndex IndexStorage 1
     execute unless data storage indexstorage:core UnusedID[-1] run data modify storage indexstorage: data append value {}
-    execute if data storage indexstorage:core UnusedID[-1] run function indexstorage:array/session/open
     execute if data storage indexstorage:core UnusedID[-1] run data modify storage indexstorage:core Array set from storage indexstorage:core UnusedID
     execute if data storage indexstorage:core UnusedID[-1] run function indexstorage:array/sort/ascend
     execute if data storage indexstorage:core UnusedID[-1] run data modify storage indexstorage:core UnusedID set from storage indexstorage:core Array
-    execute if data storage indexstorage:core UnusedID[-1] run function indexstorage:array/session/close
     execute if data storage indexstorage:core UnusedID[-1] store result score @s IndexStorageID run data get storage indexstorage:core UnusedID[0]
     execute if data storage indexstorage:core UnusedID[-1] run data remove storage indexstorage:core UnusedID[0]
-
 # ストレージ割り当て
     execute store result storage indexstorage:core m.id int 1 run scoreboard players get @s IndexStorageID
-    tag @s add ProvideStorage
-    summon text_display ~ ~ ~ {UUID:[I;0,0,0,2],text:'{"selector":"@e[tag=ProvideStorage,limit=1]"}'}
-    data modify storage indexstorage:core m.text set from entity 0-0-0-0-2 text
+    execute if entity @s[type=!player] run function indexstorage:hexadecimal/
+    execute if entity @s[type= player] run function indexstorage:get_name
+    execute if entity @s[type= player] run data modify storage indexstorage:core UUIDString set from storage indexstorage:core Name
     function indexstorage:provide/.m with storage indexstorage:core m
-
     tag @s add HasStorage
-
 # リセット
-    kill 0-0-0-0-1
+    function indexstorage:array/session/close
     data remove storage indexstorage:core m
-    tag @s remove ProvideStorage
+    data remove storage indexstorage:core UUIDString
